@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free US openFDA Food, Drug &amp; Device Recalls + 510(k) Clearances Live Search</title>
+  <meta name="description" content="Free zero-signup browser tool to search live US FDA Food, Drug, and Medical Device Enforcement Recalls (Class I/II/III) and FDA 510(k) Clearances directly via official api.fda.gov with instant CSV & JSON export." />
+  <meta property="og:title" content="Free US openFDA Recalls & 510(k) Medical Device Live Search" />
+  <meta property="og:description" content="Query live US FDA Class I/II/III recalls and 510(k) clearances directly in your browser with CSV/JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/fda-recalls-search.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1020px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(59,130,246,.15); color:#60a5fa; border:1px solid rgba(59,130,246,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:760px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.red { background:rgba(239,68,68,.18); color:#fca5a5; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/us-fda-recalls-510k-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbui4.gumroad.com/l/unyood" target="_blank">n8n Compliance Pack</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official US openFDA API &middot; Zero API Key</div>
+    <h1>US openFDA Recalls &amp; 510(k) Live Search</h1>
+    <p class="sub">Search live US FDA <strong>Food, Drug, and Medical Device Recalls</strong> (filterable by Class I / II / III) and <strong>FDA 510(k) Medical Device Clearances</strong> directly from official <code>api.fda.gov</code> with 1-click CSV &amp; JSON export.</p>
+
+    <div class="card">
+      <div class="row">
+        <select id="modeSelect">
+          <option value="food-recalls">Food Recalls (Enforcement)</option>
+          <option value="drug-recalls">Drug Recalls (Enforcement)</option>
+          <option value="device-recalls">Medical Device Recalls</option>
+          <option value="510k">Medical Device 510(k) Clearances</option>
+        </select>
+        <select id="classSelect">
+          <option value="">All Classes</option>
+          <option value="Class I">Class I (Severe)</option>
+          <option value="Class II">Class II (Moderate)</option>
+          <option value="Class III">Class III (Minor)</option>
+        </select>
+        <select id="limitSelect">
+          <option value="10">10 results</option>
+          <option value="25" selected>25 results</option>
+          <option value="50">50 results</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <input id="queryInput" type="text" placeholder="Optional keyword (e.g. Listeria, imaging, Pfizer, insulin)..." />
+        <button id="searchBtn" class="btn primary">Search openFDA &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Ready — click "Search openFDA" to fetch the latest official records.</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Results (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead id="resHead"></thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Daily FDA Recalls, 510(k), ClinicalTrials &amp; SEC Alerts in n8n</h2>
+      <p>Grab our <strong>10 Zero-API-Key n8n Workflows Mega-Pack ($29)</strong> — pre-built scheduled monitors for US openFDA Recalls &amp; 510(k), ClinicalTrials.gov, SEC EDGAR, US Federal Register, EU TED Tenders &amp; Google OSV.dev CVEs.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://toanbui4.gumroad.com/l/unyood" target="_blank">Get n8n Mega-Pack ($29) &rarr;</a>
+        <a class="btn" href="https://apify.com/toanbd_dev/clinicaltrials-gov-studies-monitor" target="_blank">ClinicalTrials Apify MCP Actor</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/osv-cve-checker.html">Free OSV.dev CVE Scanner</a>
+      </div>
+    </div>
+
+    <footer>
+      Data sourced live from <a href="https://open.fda.gov/" target="_blank">openFDA (US FDA)</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All Free Tools &amp; Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    const ENDPOINTS = {
+      "food-recalls": "https://api.fda.gov/food/enforcement.json",
+      "drug-recalls": "https://api.fda.gov/drug/enforcement.json",
+      "device-recalls": "https://api.fda.gov/device/enforcement.json",
+      "510k": "https://api.fda.gov/device/510k.json",
+    };
+    let lastRows = [];
+    let lastMode = "food-recalls";
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function syncControls() {
+      const is510k = $("modeSelect").value === "510k";
+      $("classSelect").disabled = is510k;
+      $("classSelect").style.opacity = is510k ? "0.45" : "1";
+    }
+
+    async function runSearch() {
+      const mode = $("modeSelect").value;
+      const cls = $("classSelect").value;
+      const limit = $("limitSelect").value;
+      const q = ($("queryInput").value || "").replace(/"/g, "").trim();
+      lastMode = mode;
+
+      const params = new URLSearchParams({ limit });
+      const terms = [];
+      if (q) {
+        if (mode === "510k") {
+          terms.push(`(device_name:"${q}" OR applicant:"${q}")`);
+        } else {
+          terms.push(`(product_description:"${q}" OR reason_for_recall:"${q}" OR recalling_firm:"${q}")`);
+        }
+      }
+      if (cls && mode !== "510k") {
+        terms.push(`classification:"${cls}"`);
+      }
+      if (terms.length) params.set("search", terms.join(" AND "));
+      params.set("sort", mode === "510k" ? "decision_date:desc" : "report_date:desc");
+
+      setStatus(`Fetching live records from official openFDA (${mode})...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        const resp = await fetch(`${ENDPOINTS[mode]}?${params.toString()}`);
+        if (resp.status === 404) {
+          lastRows = [];
+          setStatus("No matching openFDA records found for that query.", "err");
+          return;
+        }
+        if (!resp.ok) throw new Error(`openFDA HTTP ${resp.status}`);
+        const data = await resp.json();
+        const raw = data.results || [];
+
+        const rows = raw.map((it) => {
+          if (mode === "510k") {
+            return {
+              k_number: it.k_number || "",
+              decision_date: it.decision_date || "",
+              applicant: it.applicant || "",
+              device_name: it.device_name || "",
+              product_code: it.product_code || "",
+              decision: it.decision_description || "",
+            };
+          }
+          return {
+            report_date: it.report_date || "",
+            classification: it.classification || "",
+            status: it.status || "",
+            recalling_firm: it.recalling_firm || "",
+            state: it.state || "",
+            reason: (it.reason_for_recall || "").slice(0, 180),
+            product: (it.product_description || "").slice(0, 140),
+          };
+        });
+
+        lastRows = rows;
+        $("resultsCard").classList.remove("hidden");
+        $("resSummary").textContent = `${rows.length} live records`;
+        const thead = $("resHead");
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+
+        if (mode === "510k") {
+          thead.innerHTML = "<tr><th>K-Number &amp; Date</th><th>Applicant</th><th>Device Name</th><th>Code / Decision</th></tr>";
+          for (const r of rows) {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><span class="badge blue">${esc(r.k_number)}</span><br><span style="color:#9ca3af;">${esc(r.decision_date)}</span></td>
+              <td><strong>${esc(r.applicant)}</strong></td>
+              <td>${esc(r.device_name)}</td>
+              <td><span class="badge green">${esc(r.product_code || "N/A")}</span><br><span style="color:#9ca3af;font-size:12px;">${esc(r.decision)}</span></td>
+            `;
+            tbody.appendChild(tr);
+          }
+        } else {
+          thead.innerHTML = "<tr><th>Date &amp; Class</th><th>Recalling Firm</th><th>Reason for Recall</th><th>Product</th></tr>";
+          for (const r of rows) {
+            const bCls = r.classification === "Class I" ? "red" : (r.classification === "Class II" ? "amber" : "green");
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><span class="badge ${bCls}">${esc(r.classification)}</span><br><span style="color:#9ca3af;">${esc(r.report_date)}</span></td>
+              <td><strong>${esc(r.recalling_firm)}</strong>${r.state ? `<br><span style="color:#9ca3af;">${esc(r.state)} · ${esc(r.status)}</span>` : ""}</td>
+              <td style="color:#e5e7eb;">${esc(r.reason)}</td>
+              <td style="color:#9ca3af;">${esc(r.product)}</td>
+            `;
+            tbody.appendChild(tr);
+          }
+        }
+
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Loaded ${rows.length} live openFDA records.`, "ok");
+      } catch (err) {
+        setStatus(`Error querying openFDA: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("modeSelect").addEventListener("change", syncControls);
+    $("searchBtn").addEventListener("click", runSearch);
+    $("queryInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+    $("jsonBtn").addEventListener("click", () => download(`openfda-${lastMode}.json`, JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download(`openfda-${lastMode}.csv`, lines.join("\n"), "text/csv");
+    });
+
+    syncControls();
+    runSearch();
+  </script>
+</body>
+</html>
