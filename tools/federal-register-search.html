@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free US Federal Register Executive Orders, Tariffs &amp; Agency Rules Live Search</title>
+  <meta name="description" content="Free zero-signup browser tool to search live US Federal Register Presidential Executive Orders, tariff notices, SEC/FDA/Commerce agency rules & proposed rules directly via official federalregister.gov API with CSV/JSON export." />
+  <meta property="og:title" content="Free US Federal Register Executive Orders & Agency Rules Search" />
+  <meta property="og:description" content="Search live US Executive Orders, tariffs, and agency regulations directly in your browser with 1-click CSV & JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/federal-register-search.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(59,130,246,.16); color:#93c5fd; border:1px solid rgba(59,130,246,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input[type="text"] { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.red { background:rgba(239,68,68,.18); color:#fca5a5; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/us-federal-register-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbui4.gumroad.com/l/unyood" target="_blank">n8n Compliance Pack</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official US Federal Register API v1 &middot; Zero API Key</div>
+    <h1>US Federal Register &amp; Executive Orders Search</h1>
+    <p class="sub">Search live <strong>US Presidential Documents, Tariffs, Antidumping Duties, SEC/FDA/Commerce Final Rules &amp; Notices</strong> directly from <code>federalregister.gov/api/v1</code> with direct PDF links and 1-click CSV/JSON export.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="queryInput" type="text" placeholder="Keyword (e.g. tariff, antidumping, AI, semiconductor, sanctions, crypto)..." />
+        <select id="typeSelect">
+          <option value="">All Document Types</option>
+          <option value="PRESDOCU">Presidential Documents (Executive Orders)</option>
+          <option value="RULE">Final Rules</option>
+          <option value="PRORULE">Proposed Rules</option>
+          <option value="NOTICE">Notices</option>
+        </select>
+        <select id="limitSelect">
+          <option value="10">10 docs</option>
+          <option value="25" selected>25 docs</option>
+          <option value="50">50 docs</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="searchBtn" class="btn primary">Search Federal Register &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Loading latest US Federal Register publications...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Official Documents (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Type</th>
+              <th>Title &amp; Agencies</th>
+              <th>Abstract</th>
+              <th>Official Links</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Daily Federal Register, Tariff, SEC EDGAR &amp; openFDA Compliance Alerts</h2>
+      <p>Import our <strong>10 Zero-API-Key n8n Workflows Mega-Pack ($29)</strong> — pre-built scheduled monitors for US Federal Register, SEC EDGAR 10-K/Form 4, US openFDA Recalls &amp; 510(k), EU TED Tenders, ClinicalTrials.gov &amp; Google OSV.dev CVEs.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://toanbui4.gumroad.com/l/unyood" target="_blank">Get n8n Mega-Pack ($29) &rarr;</a>
+        <a class="btn" href="https://apify.com/toanbd_dev/sec-edgar-filings-insider-monitor" target="_blank">SEC EDGAR Apify MCP Actor</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/fda-recalls-search.html">Free openFDA Live Search</a>
+      </div>
+    </div>
+
+    <footer>
+      Data sourced live from <a href="https://www.federalregister.gov/" target="_blank">FederalRegister.gov API v1</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 5 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function runSearch() {
+      const q = ($("queryInput").value || "").trim();
+      const docType = $("typeSelect").value;
+      const perPage = $("limitSelect").value;
+
+      const params = new URLSearchParams({
+        per_page: perPage,
+        order: "newest",
+      });
+      if (q) params.set("conditions[term]", q);
+      if (docType) params.append("conditions[type][]", docType);
+
+      setStatus(`Querying official FederalRegister.gov API v1...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        const resp = await fetch(`https://www.federalregister.gov/api/v1/documents.json?${params.toString()}`);
+        if (!resp.ok) throw new Error(`Federal Register HTTP ${resp.status}`);
+        const data = await resp.json();
+        const docs = data.results || [];
+
+        const rows = docs.map((d) => ({
+          document_number: d.document_number || "",
+          publication_date: d.publication_date || "",
+          type: d.type || "",
+          title: d.title || "",
+          agencies: (d.agencies || []).map((a) => a.name).filter(Boolean).join("; "),
+          abstract: (d.abstract || "").slice(0, 220),
+          html_url: d.html_url || "",
+          pdf_url: d.pdf_url || "",
+        }));
+
+        lastRows = rows;
+        $("resultsCard").classList.remove("hidden");
+        $("resSummary").textContent = `${rows.length} live documents`;
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#9ca3af;">No matching Federal Register documents found.</td></tr>`;
+          setStatus("0 matching documents found.", "err");
+          return;
+        }
+
+        for (const r of rows) {
+          const bCls = r.type === "Presidential Document" ? "red" : (r.type === "Rule" ? "amber" : (r.type === "Proposed Rule" ? "blue" : "green"));
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="badge ${bCls}">${esc(r.type)}</span><br><span style="color:#9ca3af;">${esc(r.publication_date)}</span><br><span style="color:#6b7280;font-size:11px;">${esc(r.document_number)}</span></td>
+            <td><strong>${esc(r.title)}</strong>${r.agencies ? `<br><span style="color:#9ca3af;font-size:12px;">${esc(r.agencies)}</span>` : ""}</td>
+            <td style="color:#d1d5db;font-size:12.5px;">${esc(r.abstract || "Open official document for full text.")}</td>
+            <td style="white-space:nowrap;">${r.html_url ? `<a href="${esc(r.html_url)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">HTML &rarr;</a>` : ""}${r.pdf_url ? `<br><a href="${esc(r.pdf_url)}" target="_blank" style="color:#34d399;font-size:12px;text-decoration:none;">Official PDF</a>` : ""}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Loaded ${rows.length} live documents from FederalRegister.gov.`, "ok");
+      } catch (err) {
+        setStatus(`Error querying Federal Register: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("searchBtn").addEventListener("click", runSearch);
+    $("queryInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+    $("jsonBtn").addEventListener("click", () => download("us-federal-register.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("us-federal-register.csv", lines.join("\n"), "text/csv");
+    });
+
+    runSearch();
+  </script>
+</body>
+</html>
