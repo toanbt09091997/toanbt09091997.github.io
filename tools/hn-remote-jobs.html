@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Hacker News "Who Is Hiring" Remote Tech Jobs &amp; Recruiter Email Finder</title>
+  <meta name="description" content="Free zero-signup browser tool to search the latest Hacker News 'Who Is Hiring' monthly thread — filter remote engineering jobs by tech stack (Python, TypeScript, AI, Rust, Go), extract direct hiring emails & export CSV/JSON." />
+  <meta property="og:title" content="Free Hacker News Who Is Hiring Remote Jobs & Email Extractor" />
+  <meta property="og:description" content="Filter the latest Hacker News Who Is Hiring thread by remote & tech stack with instant hiring email extraction and CSV/JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/hn-remote-jobs.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --orange:#f97316; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(249,115,22,.16); color:#fb923c; border:1px solid rgba(249,115,22,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input[type="text"] { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    label.chk { display:inline-flex; align-items:center; gap:6px; font-size:13px; color:#d1d5db; cursor:pointer; }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.orange { background:rgba(249,115,22,.18); color:#fb923c; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/hackernews-remote-jobs-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://apify.com/toanbd_dev/hackernews-b2b-signals-jobs-monitor" target="_blank">Apify Cloud Actor</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official HN Algolia API &middot; Zero Signup</div>
+    <h1>Hacker News "Who Is Hiring" Remote Jobs</h1>
+    <p class="sub">Search the latest monthly <strong>Ask HN: Who is hiring?</strong> thread live — filter by tech stack &amp; remote availability, extract <strong>direct founder/recruiter emails &amp; apply URLs</strong>, and export clean CSV or JSON in 1 click.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="kwInput" type="text" placeholder="Tech stack or role (e.g. python, typescript, ai, rust, senior, staff)..." />
+        <select id="limitSelect">
+          <option value="50" selected>Scan 50 latest posts</option>
+          <option value="100">Scan 100 latest posts</option>
+          <option value="200">Scan 200 latest posts</option>
+        </select>
+        <label class="chk"><input id="remoteChk" type="checkbox" checked /> Remote only</label>
+        <label class="chk"><input id="contactChk" type="checkbox" /> Has email or URL</label>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="searchBtn" class="btn primary">Search HN Jobs Live &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Finding the latest monthly Ask HN: Who is hiring? thread...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;"><span id="threadTitle">Latest Thread</span> — <span id="resSummary">0</span></h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Company / Headline</th>
+              <th>Role Details</th>
+              <th>Direct Apply / Contact</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Monthly HN Hiring + Show HN Startup Lead Pipelines (Apify MCP &amp; n8n)</h2>
+      <p>Use our managed <strong>Hacker News B2B Signals &amp; Jobs Apify Actor ($3/1k items)</strong> for automated Slack/CRM pipelines or grab the <strong>B2B Site X-Ray Chrome Extension ($15)</strong> to enrich any hiring company's domain in 1 click.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://apify.com/toanbd_dev/hackernews-b2b-signals-jobs-monitor" target="_blank">Run HN Apify Actor &rarr;</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/fddzk" target="_blank">B2B Site X-Ray Extension ($15)</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/cpxos" target="_blank">B2B AI &amp; n8n Kit ($19)</a>
+      </div>
+    </div>
+
+    <footer>
+      Data sourced live from <a href="https://hn.algolia.com/" target="_blank">Hacker News Algolia API</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All Free Tools &amp; Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let cachedThread = null;
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function htmlToText(html) {
+      return String(html || "")
+        .replace(/<p>/gi, "\n")
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<a[^>]+href="([^"]+)"[^>]*>.*?<\/a>/gi, " $1 ")
+        .replace(/<[^>]+>/g, "")
+        .replace(/&#x2F;/gi, "/")
+        .replace(/&#x27;/gi, "'")
+        .replace(/&quot;/gi, '"')
+        .replace(/&amp;/gi, "&")
+        .replace(/&lt;/gi, "<")
+        .replace(/&gt;/gi, ">")
+        .replace(/\n{2,}/g, "\n")
+        .trim();
+    }
+
+    async function getLatestThread() {
+      if (cachedThread) return cachedThread;
+      const r = await fetch("https://hn.algolia.com/api/v1/search_by_date?query=%22Ask%20HN%3A%20Who%20is%20hiring%22&tags=story,author_whoishiring&hitsPerPage=3");
+      if (!r.ok) throw new Error(`HN thread lookup HTTP ${r.status}`);
+      const d = await r.json();
+      const hit = (d.hits || [])[0];
+      if (!hit) throw new Error("Could not locate latest Who Is Hiring thread.");
+      cachedThread = { id: hit.objectID, title: hit.title };
+      return cachedThread;
+    }
+
+    async function runSearch() {
+      const kw = ($("kwInput").value || "").trim().toLowerCase();
+      const hitsPerPage = $("limitSelect").value;
+      const remoteOnly = $("remoteChk").checked;
+      const needContact = $("contactChk").checked;
+
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        const thread = await getLatestThread();
+        setStatus(`Scanning "${thread.title}" (${hitsPerPage} latest posts)...`);
+        const params = new URLSearchParams({
+          tags: `comment,story_${thread.id}`,
+          hitsPerPage,
+        });
+        if (kw) params.set("query", kw);
+
+        const resp = await fetch(`https://hn.algolia.com/api/v1/search_by_date?${params.toString()}`);
+        if (!resp.ok) throw new Error(`HN Algolia HTTP ${resp.status}`);
+        const data = await resp.json();
+
+        const rows = [];
+        for (const h of data.hits || []) {
+          if (String(h.parent_id) !== String(thread.id)) continue;
+          const plain = htmlToText(h.comment_text);
+          if (!plain) continue;
+          const isRemote = /\bremote\b/i.test(plain);
+          if (remoteOnly && !isRemote) continue;
+
+          const lines = plain.split("\n").map((x) => x.trim()).filter(Boolean);
+          const headline = (lines[0] || "HN Hiring Post").slice(0, 120);
+          const snippet = lines.slice(1).join(" ").slice(0, 220) || plain.slice(0, 220);
+
+          const emailMatch = plain.match(/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}/);
+          const urlMatch = plain.match(/https?:\/\/[^\s<>"')]+/);
+          const email = emailMatch ? emailMatch[0] : "";
+          const applyUrl = urlMatch ? urlMatch[0].replace(/[.,;]+$/, "") : "";
+
+          if (needContact && !email && !applyUrl) continue;
+
+          rows.push({
+            posted_at: (h.created_at || "").slice(0, 10),
+            author: h.author || "",
+            remote: isRemote ? "YES" : "NO",
+            headline,
+            snippet,
+            email,
+            apply_url: applyUrl,
+            hn_url: `https://news.ycombinator.com/item?id=${h.objectID}`,
+          });
+        }
+
+        lastRows = rows;
+        $("threadTitle").textContent = thread.title;
+        $("resSummary").textContent = `${rows.length} matching jobs`;
+        $("resultsCard").classList.remove("hidden");
+
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="3" style="color:#9ca3af;">No matching jobs found — try unchecking a filter or broadening your keyword.</td></tr>`;
+          setStatus("0 matching jobs found.", "err");
+          return;
+        }
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          const contactParts = [];
+          if (r.email) contactParts.push(`<a href="mailto:${esc(r.email)}" style="color:#34d399;font-weight:700;text-decoration:none;">${esc(r.email)}</a>`);
+          if (r.apply_url) contactParts.push(`<a href="${esc(r.apply_url)}" target="_blank" style="color:#60a5fa;text-decoration:none;">Apply Link &rarr;</a>`);
+          contactParts.push(`<a href="${esc(r.hn_url)}" target="_blank" style="color:#9ca3af;font-size:12px;text-decoration:none;">HN Post (${esc(r.posted_at)})</a>`);
+
+          tr.innerHTML = `
+            <td><strong>${esc(r.headline)}</strong><br>${r.remote === "YES" ? `<span class="badge green">REMOTE</span>` : `<span class="badge orange">ONSITE/HYBRID</span>`}</td>
+            <td style="color:#d1d5db;font-size:12.5px;">${esc(r.snippet)}</td>
+            <td style="display:flex;flex-direction:column;gap:4px;">${contactParts.join("")}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Found ${rows.length} matching job post(s) in "${thread.title}".`, "ok");
+      } catch (err) {
+        setStatus(`Error querying HN Algolia: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("searchBtn").addEventListener("click", runSearch);
+    $("kwInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+    $("jsonBtn").addEventListener("click", () => download("hn-remote-jobs.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("hn-remote-jobs.csv", lines.join("\n"), "text/csv");
+    });
+
+    runSearch();
+  </script>
+</body>
+</html>
