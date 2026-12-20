@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free AI &amp; arXiv Research Papers Live Finder + 1-Click BibTeX &amp; CSV Exporter</title>
+  <meta name="description" content="Free zero-signup browser tool to browse daily trending arXiv AI/LLM papers (Hugging Face Daily Papers) and search millions of academic works (OpenAlex API) with 1-click BibTeX, CSV & JSON export." />
+  <meta property="og:title" content="Free AI & arXiv Research Papers Finder + BibTeX/CSV Exporter" />
+  <meta property="og:description" content="Browse daily trending arXiv AI papers and search OpenAlex research works live in your browser with instant BibTeX, CSV & JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/arxiv-ai-papers.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --purple:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(139,92,246,.16); color:#c4b5fd; border:1px solid rgba(139,92,246,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input[type="text"] { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.purple { background:rgba(139,92,246,.18); color:#c4b5fd; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/huggingface-arxiv-radar-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbt09091997.github.io/tools/huggingface-ai-radar.html">HF Models Radar</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; arXiv Daily Papers + OpenAlex API &middot; Zero Signup</div>
+    <h1>AI &amp; arXiv Research Papers Finder + BibTeX</h1>
+    <p class="sub">Browse today's highest-upvoted <strong>arXiv AI/ML papers</strong> (via Hugging Face Daily Papers) or search millions of academic research papers live via <strong>OpenAlex</strong> — export clean <strong>BibTeX (.bib), CSV, or JSON</strong> in 1 click.</p>
+
+    <div class="card">
+      <div class="row">
+        <select id="sourceSelect">
+          <option value="daily" selected>Trending Daily arXiv AI Papers (HF)</option>
+          <option value="openalex">Keyword Search (OpenAlex Scholarly API)</option>
+        </select>
+        <input id="queryInput" type="text" placeholder="Filter or search keyword (e.g. agent, reasoning, diffusion, mcp, quantization)..." />
+        <select id="limitSelect">
+          <option value="15">15 papers</option>
+          <option value="25" selected>25 papers</option>
+          <option value="40">40 papers</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="searchBtn" class="btn primary">Fetch Research Papers &rarr;</button>
+        <button id="bibBtn" class="btn hidden">Export BibTeX (.bib)</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Loading today's top arXiv AI research papers...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Research Papers (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Date &amp; Signal</th>
+              <th>Title &amp; Authors</th>
+              <th>Summary</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Daily AI Paper, HuggingFace &amp; GitHub Breakout Digests in n8n</h2>
+      <p>Grab our <strong>10 Zero-API-Key n8n Workflows Mega-Pack ($29)</strong> or <strong>B2B AI &amp; MCP Automation Kit ($19)</strong> to automatically send curated daily AI research &amp; open-source release briefings straight to Slack, Discord, or Notion.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://toanbui4.gumroad.com/l/unyood" target="_blank">Get n8n Mega-Pack ($29) &rarr;</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/cpxos" target="_blank">B2B AI &amp; MCP Kit ($19)</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/huggingface-ai-radar.html">Free HuggingFace Models Radar</a>
+      </div>
+    </div>
+
+    <footer>
+      Live data from <a href="https://huggingface.co/papers" target="_blank">Hugging Face Daily Papers (arXiv)</a> &amp; <a href="https://openalex.org/" target="_blank">OpenAlex</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 9 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function toBibTeX(rows) {
+      return rows.map((r, idx) => {
+        const year = (r.published || "2026").slice(0, 4);
+        const key = (r.id || `paper${idx + 1}`).replace(/[^A-Za-z0-9]/g, "");
+        return `@article{${key}_${year},\n  title={${r.title}},\n  author={${r.authors}},\n  year={${year}},\n  url={${r.paper_url}}\n}`;
+      }).join("\n\n");
+    }
+
+    async function runSearch() {
+      const src = $("sourceSelect").value;
+      const q = ($("queryInput").value || "").trim();
+      const limit = $("limitSelect").value;
+
+      $("resultsCard").classList.add("hidden");
+      $("bibBtn").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        let rows = [];
+        if (src === "daily") {
+          setStatus("Fetching live trending arXiv AI papers from Hugging Face Daily Papers...");
+          const resp = await fetch(`https://huggingface.co/api/daily_papers?limit=${limit}`);
+          if (!resp.ok) throw new Error(`HF Daily Papers HTTP ${resp.status}`);
+          const data = await resp.json();
+          const ql = q.toLowerCase();
+          rows = (data || []).map((item) => {
+            const p = item.paper || {};
+            const id = p.id || "";
+            const authors = (p.authors || []).map((a) => a.name).filter(Boolean).slice(0, 4).join(", ");
+            return {
+              id,
+              published: (p.publishedAt || item.publishedAt || "").slice(0, 10),
+              signal: `${p.upvotes || 0} upvotes`,
+              title: p.title || item.title || "",
+              authors: authors || "arXiv Authors",
+              summary: (p.summary || item.summary || "").replace(/\s+/g, " ").slice(0, 220),
+              paper_url: id ? `https://arxiv.org/abs/${id}` : "",
+              pdf_url: id ? `https://arxiv.org/pdf/${id}.pdf` : "",
+            };
+          }).filter((r) => !ql || r.title.toLowerCase().includes(ql) || r.summary.toLowerCase().includes(ql));
+        } else {
+          const term = q || "large language model";
+          setStatus(`Searching OpenAlex scholarly database for "${term}"...`);
+          const params = new URLSearchParams({
+            search: term,
+            sort: "publication_date:desc",
+            "per-page": limit,
+          });
+          const resp = await fetch(`https://api.openalex.org/works?${params.toString()}`);
+          if (!resp.ok) throw new Error(`OpenAlex HTTP ${resp.status}`);
+          const data = await resp.json();
+          rows = (data.results || []).map((w) => {
+            const authors = (w.authorships || []).map((a) => a.author && a.author.display_name).filter(Boolean).slice(0, 4).join(", ");
+            const pdf = (w.best_oa_location && w.best_oa_location.pdf_url) || (w.open_access && w.open_access.oa_url) || "";
+            const url = w.doi || w.id || "";
+            return {
+              id: (w.id || "").split("/").pop() || "",
+              published: w.publication_date || String(w.publication_year || ""),
+              signal: `${w.cited_by_count || 0} citations`,
+              title: w.display_name || w.title || "",
+              authors: authors || "Various Authors",
+              summary: (w.primary_location && w.primary_location.source && w.primary_location.source.display_name)
+                ? `Published in ${w.primary_location.source.display_name}`
+                : "Open scholarly record via OpenAlex.",
+              paper_url: url,
+              pdf_url: pdf,
+            };
+          });
+        }
+
+        lastRows = rows;
+        $("resultsCard").classList.remove("hidden");
+        $("resSummary").textContent = `${rows.length} live papers`;
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#9ca3af;">No matching papers found. Try switching to OpenAlex Keyword Search or clearing the filter.</td></tr>`;
+          setStatus("0 matching papers found.", "err");
+          return;
+        }
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td style="white-space:nowrap;"><span class="badge amber">${esc(r.signal)}</span><br><span style="color:#9ca3af;">${esc(r.published)}</span><br><span style="color:#6b7280;font-size:11px;">${esc(r.id)}</span></td>
+            <td><strong>${esc(r.title)}</strong><br><span style="color:#9ca3af;font-size:12px;">${esc(r.authors)}</span></td>
+            <td style="color:#d1d5db;font-size:12.5px;">${esc(r.summary)}</td>
+            <td style="white-space:nowrap;">${r.paper_url ? `<a href="${esc(r.paper_url)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">Paper &rarr;</a>` : ""}${r.pdf_url ? `<br><a href="${esc(r.pdf_url)}" target="_blank" style="color:#34d399;font-size:12px;text-decoration:none;">PDF</a>` : ""}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        $("bibBtn").classList.remove("hidden");
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Loaded ${rows.length} live research paper(s).`, "ok");
+      } catch (err) {
+        setStatus(`Error fetching papers: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("searchBtn").addEventListener("click", runSearch);
+    $("sourceSelect").addEventListener("change", runSearch);
+    $("queryInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runSearch(); });
+    $("bibBtn").addEventListener("click", () => download("ai-research-papers.bib", toBibTeX(lastRows), "application/x-bibtex"));
+    $("jsonBtn").addEventListener("click", () => download("ai-research-papers.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("ai-research-papers.csv", lines.join("\n"), "text/csv");
+    });
+
+    runSearch();
+  </script>
+</body>
+</html>
