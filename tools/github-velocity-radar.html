@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free GitHub Breakout Repos Velocity Radar (Ranked by Stars/Day)</title>
+  <meta name="description" content="Free zero-signup browser tool to discover the fastest-growing breakout GitHub repositories ranked by stars per day velocity — filter by AI, MCP, Python, TypeScript, Rust, Go & export CSV/JSON." />
+  <meta property="og:title" content="Free GitHub Breakout Repos Velocity Radar (Stars/Day)" />
+  <meta property="og:description" content="Discover fast-growing open-source startups & AI repos ranked by stars/day velocity directly in your browser with CSV/JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/github-velocity-radar.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --purple:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input[type="text"] { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/github-trending-velocity-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://apify.com/toanbd_dev/github-rising-oss-releases-radar" target="_blank">Apify Cloud Actor</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official GitHub Search API &middot; Zero API Key</div>
+    <h1>GitHub Breakout Repos Velocity Radar</h1>
+    <p class="sub">Spot breakout open-source startups, AI agents &amp; developer tools ranked by real-time <strong>Stars / Day Velocity</strong> — filter by topic, language &amp; creation window, then export clean CSV or JSON in 1 click.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="topicInput" type="text" placeholder="Optional topic/keyword (e.g. ai, mcp, agent, llm, n8n, security)..." />
+        <select id="langSelect">
+          <option value="">All Languages</option>
+          <option value="Python">Python</option>
+          <option value="TypeScript">TypeScript</option>
+          <option value="Rust">Rust</option>
+          <option value="Go">Go</option>
+          <option value="JavaScript">JavaScript</option>
+        </select>
+        <select id="daysSelect">
+          <option value="7">Created last 7 days</option>
+          <option value="14" selected>Created last 14 days</option>
+          <option value="30">Created last 30 days</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="scanBtn" class="btn primary">Scan Breakout Velocity &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Scanning fastest-growing GitHub repositories...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Top Velocity Repos (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Velocity (&#9733;/day)</th>
+              <th>Repository &amp; Description</th>
+              <th>Stars / Forks</th>
+              <th>Language &amp; Age</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Daily Breakout Repo &amp; Competitor Release Tracking (Apify MCP + n8n)</h2>
+      <p>Schedule our managed <strong>GitHub Rising OSS &amp; Releases Radar on Apify ($3/1k items, MCP-ready for Claude Desktop &amp; Cursor)</strong> or get the <strong>B2B AI &amp; n8n Automation Kit ($19)</strong> to pipe breakout GitHub startups straight into Slack, Notion, or Airtable.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://apify.com/toanbd_dev/github-rising-oss-releases-radar" target="_blank">Run GitHub Apify Actor &rarr;</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/cpxos" target="_blank">B2B AI &amp; n8n Kit ($19)</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/osv-cve-checker.html">Free OSV.dev CVE Scanner</a>
+      </div>
+    </div>
+
+    <footer>
+      Data sourced live from <a href="https://docs.github.com/en/rest/search" target="_blank">GitHub REST Search API</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 6 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function runScan() {
+      const topic = ($("topicInput").value || "").trim();
+      const lang = $("langSelect").value;
+      const days = parseInt($("daysSelect").value, 10) || 14;
+
+      const sinceDate = new Date(Date.now() - days * 86400000).toISOString().slice(0, 10);
+      const parts = [`created:>=${sinceDate}`, "stars:>=25"];
+      if (topic) parts.unshift(topic);
+      if (lang) parts.push(`language:${lang}`);
+      const q = parts.join(" ");
+
+      setStatus(`Querying GitHub Search API (${q})...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        const params = new URLSearchParams({ q, sort: "stars", order: "desc", per_page: "30" });
+        const resp = await fetch(`https://api.github.com/search/repositories?${params.toString()}`, {
+          headers: { Accept: "application/vnd.github+json" },
+        });
+        if (resp.status === 403) throw new Error("GitHub unauthenticated rate limit (10 req/min) reached — wait 60s and retry.");
+        if (!resp.ok) throw new Error(`GitHub API HTTP ${resp.status}`);
+        const data = await resp.json();
+        const now = Date.now();
+
+        const rows = (data.items || []).map((r) => {
+          const createdMs = new Date(r.created_at).getTime();
+          const ageDays = Math.max(1, (now - createdMs) / 86400000);
+          const vel = Number((r.stargazers_count / ageDays).toFixed(1));
+          return {
+            full_name: r.full_name || "",
+            url: r.html_url || "",
+            description: (r.description || "").slice(0, 170),
+            stars: r.stargazers_count || 0,
+            forks: r.forks_count || 0,
+            age_days: Math.round(ageDays),
+            stars_per_day: vel,
+            language: r.language || "Other",
+            license: (r.license && r.license.spdx_id) || "None",
+            created_at: (r.created_at || "").slice(0, 10),
+          };
+        });
+
+        rows.sort((a, b) => b.stars_per_day - a.stars_per_day);
+        lastRows = rows;
+
+        $("resultsCard").classList.remove("hidden");
+        $("resSummary").textContent = `${rows.length} breakout repos`;
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#9ca3af;">No matching breakout repositories found. Try a broader filter.</td></tr>`;
+          setStatus("0 repos matched.", "err");
+          return;
+        }
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><span class="badge amber">${esc(r.stars_per_day)} &#9733;/d</span></td>
+            <td><a href="${esc(r.url)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">${esc(r.full_name)}</a><br><span style="color:#d1d5db;font-size:12.5px;">${esc(r.description || "No description")}</span></td>
+            <td style="white-space:nowrap;"><strong>${r.stars.toLocaleString()}</strong> &#9733;<br><span style="color:#9ca3af;font-size:12px;">${r.forks.toLocaleString()} forks</span></td>
+            <td style="white-space:nowrap;"><span class="badge blue">${esc(r.language)}</span><br><span style="color:#9ca3af;font-size:12px;">${esc(r.age_days)}d old · ${esc(r.license)}</span></td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Ranked ${rows.length} breakout GitHub repos by stars/day velocity.`, "ok");
+      } catch (err) {
+        setStatus(`Error querying GitHub API: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("scanBtn").addEventListener("click", runScan);
+    $("topicInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runScan(); });
+    $("jsonBtn").addEventListener("click", () => download("github-velocity-radar.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("github-velocity-radar.csv", lines.join("\n"), "text/csv");
+    });
+
+    runScan();
+  </script>
+</body>
+</html>
