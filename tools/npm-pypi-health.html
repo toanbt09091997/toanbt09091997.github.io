@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free npm &amp; PyPI Package Health, Downloads &amp; OSV.dev CVE Auditor</title>
+  <meta name="description" content="Free zero-signup browser tool to audit npm and PyPI packages live — check 0-100 health score, release freshness, 30-day download counts, license metadata, and live Google OSV.dev CVEs with CSV/JSON export." />
+  <meta property="og:title" content="Free npm & PyPI Package Health & CVE Auditor" />
+  <meta property="og:description" content="Audit npm and PyPI dependencies live in your browser for release freshness, downloads & Google OSV.dev CVEs with 1-click CSV/JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/npm-pypi-health.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(16,185,129,.16); color:#34d399; border:1px solid rgba(16,185,129,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+    textarea { width:100%; min-height:105px; background:#0f172a; border:1px solid var(--border); color:#e5e7eb; border-radius:8px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; resize:vertical; }
+    textarea:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:10px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.red { background:rgba(239,68,68,.18); color:#fca5a5; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/npm-pypi-health-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbt09091997.github.io/tools/osv-cve-checker.html">Full Lockfile CVE Scanner</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official npm + PyPI + Google OSV.dev APIs</div>
+    <h1>npm &amp; PyPI Package Health &amp; CVE Auditor</h1>
+    <p class="sub">Enter <code>npm:package</code> or <code>pypi:package</code> lines below to score each package (<strong>0&ndash;100 Health Score</strong>) across latest release age, 30-day npm downloads, license &amp; live <strong>Google OSV.dev CVEs</strong> — export clean CSV or JSON in 1 click.</p>
+
+    <div class="card">
+      <textarea id="pkgInput" spellcheck="false">npm:axios
+npm:express
+npm:lodash
+pypi:fastapi
+pypi:requests
+pypi:pydantic</textarea>
+      <div class="row">
+        <button id="auditBtn" class="btn primary">Audit Packages Live &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Ready — auditing sample npm &amp; PyPI packages...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Audit Scorecard (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Package &amp; Latest</th>
+              <th>Health Score</th>
+              <th>Last Release / License</th>
+              <th>30d Downloads</th>
+              <th>Live OSV.dev CVEs</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Scheduled Dependency &amp; CVE Alerts in Slack, CI/CD &amp; n8n</h2>
+      <p>Grab our <strong>10 Zero-API-Key n8n Workflows Mega-Pack ($29)</strong> (includes automated Google OSV.dev CVE, GitHub AI, SEC EDGAR, openFDA &amp; Federal Register monitors) or pair it with our <strong>GitHub Rising OSS Apify MCP Actor</strong>.</p>
+      <div class="row" style="margin-top:0;">
+        <a class="btn primary" href="https://toanbui4.gumroad.com/l/unyood" target="_blank">Get n8n Mega-Pack ($29) &rarr;</a>
+        <a class="btn" href="https://apify.com/toanbd_dev/github-rising-oss-releases-radar" target="_blank">GitHub Releases Apify Actor</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/osv-cve-checker.html">Scan Full package.json / requirements.txt</a>
+      </div>
+    </div>
+
+    <footer>
+      Live data from <a href="https://registry.npmjs.org/" target="_blank">npm</a>, <a href="https://pypi.org/" target="_blank">PyPI</a> &amp; <a href="https://osv.dev/" target="_blank">Google OSV.dev</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 8 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function daysSince(iso) {
+      if (!iso) return null;
+      const ms = new Date(iso).getTime();
+      if (Number.isNaN(ms)) return null;
+      return Math.max(0, Math.floor((Date.now() - ms) / 86400000));
+    }
+
+    function scorePkg(ageDays, cveCount, downloads30d) {
+      let score = 100;
+      if (cveCount > 0) score -= Math.min(60, 25 + cveCount * 10);
+      if (ageDays !== null) {
+        if (ageDays > 730) score -= 35;
+        else if (ageDays > 365) score -= 20;
+        else if (ageDays > 180) score -= 8;
+      }
+      if (typeof downloads30d === "number" && downloads30d < 1000) score -= 10;
+      score = Math.max(0, Math.min(100, score));
+      const status = cveCount > 0 ? "VULNERABLE" : (ageDays !== null && ageDays > 365 ? "STALE" : "HEALTHY");
+      return { score, status };
+    }
+
+    async function queryOsv(ecosystem, name, version) {
+      if (!version) return [];
+      try {
+        const resp = await fetch("https://api.osv.dev/v1/query", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ package: { ecosystem, name }, version }),
+        });
+        if (!resp.ok) return [];
+        const d = await resp.json();
+        return (d.vulns || []).map((v) => v.id).filter(Boolean);
+      } catch {
+        return [];
+      }
+    }
+
+    async function auditNpm(name) {
+      const enc = encodeURIComponent(name);
+      const r = await fetch(`https://registry.npmjs.org/${enc}`);
+      if (!r.ok) throw new Error(`npm HTTP ${r.status}`);
+      const meta = await r.json();
+      const latest = (meta["dist-tags"] && meta["dist-tags"].latest) || "";
+      const pubTime = (meta.time && meta.time[latest]) || "";
+      const age = daysSince(pubTime);
+      let dl = null;
+      try {
+        const dr = await fetch(`https://api.npmjs.org/downloads/point/last-month/${enc}`);
+        if (dr.ok) {
+          const dd = await dr.json();
+          dl = Number(dd.downloads || 0);
+        }
+      } catch {}
+      const cves = await queryOsv("npm", name, latest);
+      const { score, status } = scorePkg(age, cves.length, dl);
+      const lic = typeof meta.license === "object" && meta.license ? meta.license.type : (meta.license || "Unknown");
+      return {
+        ecosystem: "npm",
+        package: name,
+        latest_version: latest,
+        last_release: pubTime ? pubTime.slice(0, 10) : "N/A",
+        age_days: age === null ? "" : age,
+        downloads_30d: dl === null ? "" : dl,
+        license: String(lic || "Unknown").slice(0, 28),
+        cve_count: cves.length,
+        cve_ids: cves.slice(0, 5).join(", "),
+        health_score: score,
+        status,
+        url: `https://www.npmjs.com/package/${name}`,
+      };
+    }
+
+    async function auditPypi(name) {
+      const enc = encodeURIComponent(name);
+      const r = await fetch(`https://pypi.org/pypi/${enc}/json`);
+      if (!r.ok) throw new Error(`PyPI HTTP ${r.status}`);
+      const meta = await r.json();
+      const info = meta.info || {};
+      const latest = info.version || "";
+      const rel = (meta.releases && meta.releases[latest]) || [];
+      const pubTime = (rel[0] && rel[0].upload_time_iso_8601) || "";
+      const age = daysSince(pubTime);
+      const cves = await queryOsv("PyPI", name, latest);
+      const { score, status } = scorePkg(age, cves.length, null);
+      const lic = String(info.license_expression || info.license || "Unknown").split("\n")[0].slice(0, 28);
+      return {
+        ecosystem: "PyPI",
+        package: name,
+        latest_version: latest,
+        last_release: pubTime ? pubTime.slice(0, 10) : "N/A",
+        age_days: age === null ? "" : age,
+        downloads_30d: "",
+        license: lic || "Unknown",
+        cve_count: cves.length,
+        cve_ids: cves.slice(0, 5).join(", "),
+        health_score: score,
+        status,
+        url: `https://pypi.org/project/${name}/`,
+      };
+    }
+
+    async function runAudit() {
+      const rawLines = ($("pkgInput").value || "").split(/\r?\n/).map((x) => x.trim()).filter(Boolean).slice(0, 15);
+      if (!rawLines.length) {
+        setStatus("Enter at least one npm:package or pypi:package line.", "err");
+        return;
+      }
+
+      setStatus(`Auditing ${rawLines.length} package(s) live across npm, PyPI & Google OSV.dev...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      const tasks = rawLines.map(async (line) => {
+        const idx = line.indexOf(":");
+        const eco = idx > 0 ? line.slice(0, idx).trim().toLowerCase() : "npm";
+        const name = idx > 0 ? line.slice(idx + 1).trim() : line.trim();
+        try {
+          if (eco === "pypi" || eco === "pip" || eco === "python") return await auditPypi(name);
+          return await auditNpm(name);
+        } catch (err) {
+          return {
+            ecosystem: eco === "pypi" ? "PyPI" : "npm",
+            package: name,
+            latest_version: "ERROR",
+            last_release: "",
+            age_days: "",
+            downloads_30d: "",
+            license: err.message,
+            cve_count: 0,
+            cve_ids: "",
+            health_score: 0,
+            status: "ERROR",
+            url: "",
+          };
+        }
+      });
+
+      const rows = await Promise.all(tasks);
+      lastRows = rows;
+      $("resultsCard").classList.remove("hidden");
+      $("resSummary").textContent = `${rows.length} packages audited`;
+      const tbody = $("resBody");
+      tbody.innerHTML = "";
+
+      for (const r of rows) {
+        const bCls = r.status === "HEALTHY" ? "green" : (r.status === "STALE" ? "amber" : "red");
+        const dlTxt = typeof r.downloads_30d === "number" ? r.downloads_30d.toLocaleString() : "—";
+        const cveHtml = r.cve_count > 0
+          ? `<span class="badge red">${r.cve_count} CVE(s)</span><br><span style="color:#fca5a5;font-size:11.5px;">${esc(r.cve_ids)}</span>`
+          : `<span class="badge green">0 CVEs</span>`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><span class="badge blue">${esc(r.ecosystem)}</span> ${r.url ? `<a href="${esc(r.url)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">${esc(r.package)}</a>` : `<strong>${esc(r.package)}</strong>`}<br><span style="color:#9ca3af;font-size:12px;">v${esc(r.latest_version)}</span></td>
+          <td><span class="badge ${bCls}">${esc(r.status)} · ${esc(r.health_score)}/100</span></td>
+          <td>${esc(r.last_release)}${r.age_days !== "" ? ` <span style="color:#9ca3af;">(${esc(r.age_days)}d)</span>` : ""}<br><span style="color:#9ca3af;font-size:12px;">${esc(r.license)}</span></td>
+          <td style="white-space:nowrap;">${dlTxt}</td>
+          <td>${cveHtml}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      $("csvBtn").classList.remove("hidden");
+      $("jsonBtn").classList.remove("hidden");
+      setStatus(`Completed live audit for ${rows.length} package(s).`, "ok");
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("auditBtn").addEventListener("click", runAudit);
+    $("jsonBtn").addEventListener("click", () => download("npm-pypi-health-audit.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("npm-pypi-health-audit.csv", lines.join("\n"), "text/csv");
+    });
+
+    runAudit();
+  </script>
+</body>
+</html>
