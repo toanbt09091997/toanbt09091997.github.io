@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free HuggingFace Trending Open-Weight AI Models Radar (Live API + CSV/JSON)</title>
+  <meta name="description" content="Free zero-signup browser tool to track trending open-weight AI models on Hugging Face — filter by LLM task (text-generation, VLM, embeddings, speech, image), sort by trending/downloads/likes & export CSV/JSON." />
+  <meta property="og:title" content="Free HuggingFace Trending Open-Weight AI Models Radar" />
+  <meta property="og:description" content="Discover trending LLMs, VLMs & open-weight models directly from Hugging Face API with 1-click CSV & JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/huggingface-ai-radar.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --purple:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1040px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(245,158,11,.16); color:#fcd34d; border:1px solid rgba(245,158,11,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:780px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:12px; }
+    select, input[type="text"] { background:#0f172a; border:1px solid var(--border); color:var(--text); border-radius:8px; padding:9px 12px; font-size:13.5px; }
+    input[type="text"] { flex:1; min-width:220px; }
+    select:focus, input:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:8px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .badge.purple { background:rgba(139,92,246,.18); color:#c4b5fd; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://github.com/toanbt09091997/huggingface-arxiv-radar-cli" target="_blank">CLI Source (MIT)</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbui4.gumroad.com/l/unyood" target="_blank">n8n AI Radar Pack</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Official Hugging Face Hub API &middot; Zero API Key</div>
+    <h1>HuggingFace Trending Open-Weight AI Models Radar</h1>
+    <p class="sub">Track breakout open-weight LLMs, multimodal VLMs, coding &amp; speech models live from <strong>Hugging Face Hub API</strong> — filter by model family or task, inspect 30-day downloads, likes &amp; GGUF/Transformers tags, and export CSV/JSON in 1 click.</p>
+
+    <div class="card">
+      <div class="row">
+        <input id="queryInput" type="text" placeholder="Optional model family (e.g. deepseek, qwen, llama, mistral, gemma, gguf)..." />
+        <select id="taskSelect">
+          <option value="">All Tasks</option>
+          <option value="text-generation" selected>Text Generation (LLMs)</option>
+          <option value="image-text-to-text">Vision-Language (VLMs)</option>
+          <option value="text-to-image">Text-to-Image</option>
+          <option value="feature-extraction">Embeddings</option>
+          <option value="automatic-speech-recognition">Speech / ASR</option>
+        </select>
+        <select id="sortSelect">
+          <option value="trendingScore" selected>Sort: Trending Score</option>
+          <option value="downloads">Sort: 30d Downloads</option>
+          <option value="likes">Sort: Total Likes</option>
+          <option value="lastModified">Sort: Recently Updated</option>
+        </select>
+      </div>
+      <div class="row" style="margin-bottom:0;">
+        <button id="scanBtn" class="btn primary">Scan HuggingFace Models &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Loading live trending open-weight models from Hugging Face...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">Live Models (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Model ID &amp; Task</th>
+              <th>Downloads / Likes</th>
+              <th>Library / Tags</th>
+              <th>Updated</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Automate Daily HuggingFace, arXiv &amp; GitHub AI Release Digests in n8n</h2>
+      <p>Import our <strong>10 Zero-API-Key n8n Workflows Mega-Pack ($29)</strong> — includes pre-wired Hugging Face Trending Models, GitHub AI Velocity, SEC EDGAR, openFDA, EU TED &amp; OSV.dev CVE monitors ready for Slack, Discord, or Notion.</p>
+      <div class="row" style="margin-bottom:0;">
+        <a class="btn primary" href="https://toanbui4.gumroad.com/l/unyood" target="_blank">Get n8n Mega-Pack ($29) &rarr;</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/cpxos" target="_blank">B2B AI &amp; MCP Kit ($19)</a>
+        <a class="btn" href="https://toanbt09091997.github.io/tools/github-velocity-radar.html">Free GitHub Velocity Radar</a>
+      </div>
+    </div>
+
+    <footer>
+      Data sourced live from <a href="https://huggingface.co/docs/hub/api" target="_blank">Hugging Face Hub API</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 7 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function runScan() {
+      const q = ($("queryInput").value || "").trim();
+      const task = $("taskSelect").value;
+      const sort = $("sortSelect").value;
+
+      const params = new URLSearchParams({ sort, direction: "-1", limit: "30" });
+      if (q) params.set("search", q);
+      if (task) params.set("filter", task);
+
+      setStatus(`Querying official Hugging Face Hub API...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      try {
+        const resp = await fetch(`https://huggingface.co/api/models?${params.toString()}`);
+        if (!resp.ok) throw new Error(`HuggingFace HTTP ${resp.status}`);
+        const items = await resp.json();
+
+        const rows = (items || []).map((m) => {
+          const id = m.id || m.modelId || "";
+          const tags = (m.tags || []).filter((t) => !t.startsWith("arxiv:") && !t.startsWith("region:") && t.length <= 24).slice(0, 4);
+          return {
+            model_id: id,
+            url: `https://huggingface.co/${id}`,
+            task: m.pipeline_tag || "other",
+            library: m.library_name || "",
+            downloads: m.downloads || 0,
+            likes: m.likes || 0,
+            trending_score: m.trendingScore || 0,
+            tags: tags.join(", "),
+            last_modified: (m.lastModified || m.createdAt || "").slice(0, 10),
+          };
+        });
+
+        lastRows = rows;
+        $("resultsCard").classList.remove("hidden");
+        $("resSummary").textContent = `${rows.length} live models`;
+        const tbody = $("resBody");
+        tbody.innerHTML = "";
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="4" style="color:#9ca3af;">No matching Hugging Face models found.</td></tr>`;
+          setStatus("0 matching models found.", "err");
+          return;
+        }
+
+        for (const r of rows) {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><a href="${esc(r.url)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">${esc(r.model_id)}</a><br><span class="badge purple">${esc(r.task)}</span></td>
+            <td style="white-space:nowrap;"><strong>${r.downloads.toLocaleString()}</strong> dl<br><span style="color:#fcd34d;font-size:12px;">&#9829; ${r.likes.toLocaleString()} likes</span></td>
+            <td style="color:#d1d5db;font-size:12px;">${r.library ? `<span class="badge blue">${esc(r.library)}</span> ` : ""}${esc(r.tags)}</td>
+            <td style="white-space:nowrap;color:#9ca3af;">${esc(r.last_modified || "N/A")}</td>
+          `;
+          tbody.appendChild(tr);
+        }
+
+        $("csvBtn").classList.remove("hidden");
+        $("jsonBtn").classList.remove("hidden");
+        setStatus(`Loaded ${rows.length} live models from Hugging Face Hub.`, "ok");
+      } catch (err) {
+        setStatus(`Error querying Hugging Face API: ${err.message}`, "err");
+      }
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("scanBtn").addEventListener("click", runScan);
+    $("queryInput").addEventListener("keydown", (e) => { if (e.key === "Enter") runScan(); });
+    $("jsonBtn").addEventListener("click", () => download("huggingface-ai-radar.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("huggingface-ai-radar.csv", lines.join("\n"), "text/csv");
+    });
+
+    runScan();
+  </script>
+</body>
+</html>
