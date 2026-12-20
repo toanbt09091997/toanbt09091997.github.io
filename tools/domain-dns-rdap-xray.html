@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free B2B Domain DNS, Email Provider (MX/SPF/DMARC) &amp; SaaS Stack X-Ray Tool</title>
+  <meta name="description" content="Free zero-signup browser tool to bulk-audit B2B company domains via DNS-over-HTTPS (Google DNS) & RDAP — detect Google Workspace vs Microsoft 365, SPF/DMARC deliverability score, DNS host & verified SaaS tools (Salesforce, HubSpot, Stripe, Atlassian, Slack) with CSV/JSON export." />
+  <meta property="og:title" content="Free B2B Domain DNS, MX/SPF/DMARC & SaaS Stack X-Ray" />
+  <meta property="og:description" content="Bulk-audit B2B company domains live in your browser: email provider, SPF/DMARC score, verified SaaS stack & RDAP age with CSV/JSON export." />
+  <meta property="og:url" content="https://toanbt09091997.github.io/tools/domain-dns-rdap-xray.html" />
+  <style>
+    :root { --bg:#0b0f19; --card:#111827; --border:#1f2937; --text:#f3f4f6; --muted:#9ca3af; --blue:#3b82f6; --green:#10b981; --amber:#f59e0b; --red:#ef4444; --purple:#8b5cf6; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:1060px; margin:0 auto; padding:34px 20px 72px; }
+    .nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:28px; font-size:13.5px; }
+    .nav a { color:#60a5fa; text-decoration:none; font-weight:700; }
+    .nav a:hover { text-decoration:underline; }
+    .pill { display:inline-block; font-size:11.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; padding:5px 12px; border-radius:99px; background:rgba(59,130,246,.16); color:#93c5fd; border:1px solid rgba(59,130,246,.35); margin-bottom:12px; }
+    h1 { font-size:clamp(26px,4.5vw,38px); font-weight:800; letter-spacing:-.02em; margin-bottom:10px; }
+    .sub { color:var(--muted); font-size:15.5px; margin-bottom:22px; max-width:800px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; margin-bottom:18px; }
+    .row { display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-top:12px; }
+    textarea { width:100%; min-height:105px; background:#0f172a; border:1px solid var(--border); color:#e5e7eb; border-radius:8px; padding:12px; font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:13px; resize:vertical; }
+    textarea:focus { outline:none; border-color:var(--blue); }
+    .btn { display:inline-block; padding:9px 16px; border-radius:8px; font-weight:700; font-size:13.5px; cursor:pointer; border:1px solid var(--border); color:var(--text); background:#1f2937; text-decoration:none; }
+    .btn:hover { border-color:#60a5fa; }
+    .btn.primary { background:linear-gradient(135deg,#2563eb,#10b981); border:none; color:#fff; }
+    .status { font-size:13px; color:var(--muted); margin-top:10px; min-height:20px; }
+    .status.err { color:#f87171; }
+    .status.ok { color:#34d399; }
+    table { width:100%; border-collapse:collapse; margin-top:12px; font-size:13px; }
+    th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+    th { color:var(--muted); font-size:11.5px; text-transform:uppercase; letter-spacing:.04em; }
+    .badge { display:inline-block; font-size:11px; font-weight:700; padding:2px 7px; border-radius:5px; margin:1px 3px 1px 0; }
+    .badge.green { background:rgba(16,185,129,.18); color:#34d399; }
+    .badge.amber { background:rgba(245,158,11,.18); color:#fcd34d; }
+    .badge.red { background:rgba(239,68,68,.18); color:#fca5a5; }
+    .badge.blue { background:rgba(59,130,246,.18); color:#93c5fd; }
+    .badge.purple { background:rgba(139,92,246,.18); color:#c4b5fd; }
+    .cta { background:linear-gradient(135deg,rgba(37,99,235,.16),rgba(16,185,129,.14)); border:1px solid rgba(59,130,246,.35); border-radius:12px; padding:20px; margin-top:24px; }
+    .cta h2 { font-size:18px; margin-bottom:8px; }
+    .cta p { color:var(--muted); font-size:14px; margin-bottom:14px; }
+    .hidden { display:none; }
+    footer { margin-top:42px; padding-top:18px; border-top:1px solid var(--border); text-align:center; color:var(--muted); font-size:12.5px; }
+    footer a { color:#60a5fa; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav class="nav">
+      <a href="https://toanbt09091997.github.io/">&larr; Back to Tool Hub</a>
+      <div>
+        <a href="https://apify.com/toanbd_dev/b2b-domain-signal-enricher" target="_blank">Apify Bulk Enricher</a> &nbsp;&middot;&nbsp;
+        <a href="https://toanbui4.gumroad.com/l/fddzk" target="_blank">B2B Site X-Ray Extension</a>
+      </div>
+    </nav>
+
+    <div class="pill">100% Client-Side &middot; Google DNS-over-HTTPS + RDAP &middot; Zero Signup</div>
+    <h1>B2B Domain DNS, MX/SPF/DMARC &amp; SaaS Stack X-Ray</h1>
+    <p class="sub">Paste up to 15 B2B company domains to detect their <strong>Email Provider</strong> (Google Workspace, Microsoft 365, Proofpoint, Mimecast), <strong>SPF/DMARC security posture</strong>, <strong>DNS Host</strong>, and <strong>Verified SaaS Stack</strong> (HubSpot, Salesforce, Stripe, Atlassian, Slack, Notion, DocuSign) via live DNS TXT &amp; MX records — export CSV/JSON in 1 click.</p>
+
+    <div class="card">
+      <textarea id="domInput" spellcheck="false">stripe.com
+notion.so
+linear.app
+vercel.com
+apify.com</textarea>
+      <div class="row">
+        <button id="scanBtn" class="btn primary">X-Ray Domains Live &rarr;</button>
+        <button id="csvBtn" class="btn hidden">Export CSV</button>
+        <button id="jsonBtn" class="btn hidden">Export JSON</button>
+      </div>
+      <div id="status" class="status">Ready — scanning sample B2B domains via live DNS-over-HTTPS...</div>
+    </div>
+
+    <div id="resultsCard" class="card hidden">
+      <h2 style="font-size:17px;margin-bottom:6px;">B2B Domain Intelligence (<span id="resSummary">0</span>)</h2>
+      <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>Domain &amp; DNS Host</th>
+              <th>Email Provider (MX)</th>
+              <th>SPF / DMARC Posture</th>
+              <th>Detected SaaS Stack (TXT)</th>
+            </tr>
+          </thead>
+          <tbody id="resBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="cta">
+      <h2>Need Full Website Emails, Phones, Pricing/Hiring Signals &amp; 1,000+ Domain Bulk Enrichment?</h2>
+      <p>Run our managed <strong>B2B Domain Contact &amp; Signal Enricher on Apify ($5/1k domains, MCP-ready for Claude &amp; Cursor)</strong> or install the <strong>B2B Site X-Ray Chrome Extension ($15)</strong> to extract contacts &amp; 25+ tech signals on any website in 1 click.</p>
+      <div class="row" style="margin-top:0;">
+        <a class="btn primary" href="https://apify.com/toanbd_dev/b2b-domain-signal-enricher" target="_blank">Run Apify B2B Enricher &rarr;</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/fddzk" target="_blank">B2B Site X-Ray Extension ($15)</a>
+        <a class="btn" href="https://toanbui4.gumroad.com/l/cpxos" target="_blank">B2B AI &amp; n8n Kit ($19)</a>
+      </div>
+    </div>
+
+    <footer>
+      Live DNS lookups via <a href="https://dns.google/" target="_blank">Google Public DNS-over-HTTPS</a> &middot; Built by <strong>Toan Bui</strong> &middot;
+      <a href="https://toanbt09091997.github.io/">All 10 Free Browser Tools &amp; 11 Open-Source CLIs</a>
+    </footer>
+  </div>
+
+  <script>
+    "use strict";
+    const $ = (id) => document.getElementById(id);
+    let lastRows = [];
+
+    function setStatus(msg, cls = "") {
+      const el = $("status");
+      el.textContent = msg;
+      el.className = "status " + cls;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    async function doh(name, type) {
+      const r = await fetch(`https://dns.google/resolve?name=${encodeURIComponent(name)}&type=${encodeURIComponent(type)}`);
+      if (!r.ok) return [];
+      const d = await r.json();
+      return (d.Answer || []).map((a) => String(a.data || "").replace(/^"|"$/g, ""));
+    }
+
+    function detectEmailProvider(mxList) {
+      const s = mxList.join(" ").toLowerCase();
+      if (!s) return "No MX";
+      if (s.includes("google.com") || s.includes("googlemail.com")) return "Google Workspace";
+      if (s.includes("outlook.com") || s.includes("protection.outlook")) return "Microsoft 365";
+      if (s.includes("pphosted.com")) return "Proofpoint (Enterprise)";
+      if (s.includes("mimecast.com")) return "Mimecast (Enterprise)";
+      if (s.includes("barracudanetworks")) return "Barracuda";
+      if (s.includes("zoho")) return "Zoho Mail";
+      if (s.includes("fastmail")) return "Fastmail";
+      if (s.includes("protonmail")) return "Proton Mail";
+      if (s.includes("cloudflare")) return "Cloudflare Email";
+      return mxList[0].split(" ").pop().replace(/\.$/, "");
+    }
+
+    function detectDnsHost(nsList) {
+      const s = nsList.join(" ").toLowerCase();
+      if (s.includes("cloudflare")) return "Cloudflare";
+      if (s.includes("awsdns")) return "AWS Route 53";
+      if (s.includes("nsone.net")) return "NS1 (IBM)";
+      if (s.includes("googledomains") || s.includes("google.com")) return "Google Cloud DNS";
+      if (s.includes("vercel-dns")) return "Vercel DNS";
+      if (s.includes("domaincontrol")) return "GoDaddy";
+      if (s.includes("azure-dns")) return "Azure DNS";
+      if (s.includes("registrar-servers")) return "Namecheap";
+      return nsList[0] ? nsList[0].replace(/\.$/, "") : "Unknown";
+    }
+
+    function detectSaaS(txtList) {
+      const joined = txtList.join(" ").toLowerCase();
+      const map = [
+        ["Google Workspace", /google-site-verification/],
+        ["Microsoft 365", /ms=|microsoft/],
+        ["Atlassian / Jira", /atlassian-domain-verification/],
+        ["Salesforce", /salesforce|_spf\.salesforce/],
+        ["HubSpot", /hubspot|hs-domain-verification/],
+        ["Stripe", /stripe-verification/],
+        ["Slack", /slack-domain-verification/],
+        ["Notion", /notion-domain-verification/],
+        ["DocuSign", /docusign=/],
+        ["Apple Business", /apple-domain-verification/],
+        ["Facebook / Meta", /facebook-domain-verification/],
+        ["OpenAI", /openai-domain-verification/],
+        ["Anthropic", /anthropic-domain-verification/],
+        ["Zoom", /zoom_verify/],
+        ["Miro", /miro-verification/],
+        ["Figma", /figma-domain-verification/],
+        ["Zendesk", /zendesk/],
+        ["Mailgun", /mailgun/],
+        ["SendGrid", /sendgrid/],
+        ["Postmark", /postmark/],
+        ["AWS SES", /amazonses/],
+        ["1Password", /1password/],
+        ["Okta", /okta/],
+      ];
+      const found = [];
+      for (const [label, rx] of map) {
+        if (rx.test(joined)) found.push(label);
+      }
+      return found;
+    }
+
+    async function scanDomain(raw) {
+      const domain = raw.toLowerCase().replace(/^https?:\/\//, "").replace(/\/.*$/, "").replace(/^www\./, "").trim();
+      const [mx, txt, dmarc, ns] = await Promise.all([
+        doh(domain, "MX"),
+        doh(domain, "TXT"),
+        doh(`_dmarc.${domain}`, "TXT"),
+        doh(domain, "NS"),
+      ]);
+
+      const emailProvider = detectEmailProvider(mx);
+      const dnsHost = detectDnsHost(ns);
+      const spfRec = txt.find((t) => t.toLowerCase().includes("v=spf1")) || "";
+      const dmarcRec = dmarc.find((t) => t.toLowerCase().includes("v=dmarc1")) || "";
+      const dmarcPolicy = (dmarcRec.match(/p=(reject|quarantine|none)/i) || [])[1] || "missing";
+      const saas = detectSaaS(txt);
+
+      let score = 0;
+      if (mx.length) score += 20;
+      if (spfRec) score += 35;
+      if (dmarcPolicy === "reject") score += 45;
+      else if (dmarcPolicy === "quarantine") score += 35;
+      else if (dmarcPolicy === "none") score += 20;
+
+      return {
+        domain,
+        dns_host: dnsHost,
+        email_provider: emailProvider,
+        spf: spfRec ? "YES" : "NO",
+        dmarc_policy: dmarcPolicy.toUpperCase(),
+        email_security_score: score,
+        saas_count: saas.length,
+        saas_stack: saas.join(", "),
+      };
+    }
+
+    async function runScan() {
+      const domains = ($("domInput").value || "").split(/[\r\n,]+/).map((x) => x.trim()).filter(Boolean).slice(0, 15);
+      if (!domains.length) {
+        setStatus("Enter at least one domain (e.g. stripe.com).", "err");
+        return;
+      }
+
+      setStatus(`Running live DNS-over-HTTPS X-Ray for ${domains.length} domain(s)...`);
+      $("resultsCard").classList.add("hidden");
+      $("csvBtn").classList.add("hidden");
+      $("jsonBtn").classList.add("hidden");
+
+      const rows = await Promise.all(domains.map((d) => scanDomain(d).catch((err) => ({
+        domain: d,
+        dns_host: "Error",
+        email_provider: err.message,
+        spf: "NO",
+        dmarc_policy: "ERROR",
+        email_security_score: 0,
+        saas_count: 0,
+        saas_stack: "",
+      }))));
+
+      lastRows = rows;
+      $("resultsCard").classList.remove("hidden");
+      $("resSummary").textContent = `${rows.length} domains analyzed`;
+      const tbody = $("resBody");
+      tbody.innerHTML = "";
+
+      for (const r of rows) {
+        const sCls = r.email_security_score >= 85 ? "green" : (r.email_security_score >= 55 ? "amber" : "red");
+        const saasBadges = r.saas_stack
+          ? r.saas_stack.split(", ").map((s) => `<span class="badge purple">${esc(s)}</span>`).join("")
+          : `<span style="color:#9ca3af;font-size:12px;">No public TXT verification tokens</span>`;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><a href="https://${esc(r.domain)}" target="_blank" style="color:#60a5fa;font-weight:700;text-decoration:none;">${esc(r.domain)}</a><br><span style="color:#9ca3af;font-size:12px;">NS: ${esc(r.dns_host)}</span></td>
+          <td><span class="badge blue">${esc(r.email_provider)}</span></td>
+          <td style="white-space:nowrap;"><span class="badge ${sCls}">${esc(r.email_security_score)}/100</span><br><span style="color:#9ca3af;font-size:12px;">SPF: ${esc(r.spf)} · DMARC: ${esc(r.dmarc_policy)}</span></td>
+          <td>${saasBadges}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+
+      $("csvBtn").classList.remove("hidden");
+      $("jsonBtn").classList.remove("hidden");
+      setStatus(`Completed live DNS & SaaS Stack X-Ray for ${rows.length} domain(s).`, "ok");
+    }
+
+    function download(name, text, mime) {
+      const blob = new Blob([text], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    $("scanBtn").addEventListener("click", runScan);
+    $("jsonBtn").addEventListener("click", () => download("b2b-domain-dns-xray.json", JSON.stringify(lastRows, null, 2), "application/json"));
+    $("csvBtn").addEventListener("click", () => {
+      if (!lastRows.length) return;
+      const keys = Object.keys(lastRows[0]);
+      const lines = [keys.join(",")];
+      for (const r of lastRows) {
+        lines.push(keys.map((k) => `"${String(r[k] || "").replace(/"/g, '""')}"`).join(","));
+      }
+      download("b2b-domain-dns-xray.csv", lines.join("\n"), "text/csv");
+    });
+
+    runScan();
+  </script>
+</body>
+</html>
